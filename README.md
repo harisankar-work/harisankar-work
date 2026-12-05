@@ -55,21 +55,21 @@ Made to send to people. No KPIs were harmed.
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="https://flowers-for-you-lilies.vercel.app/"><img src="assets/bouquet.jpg" width="100%" alt="Flowers for you: a bouquet of pink and violet lilies drawn from points of light on a dark card"></a>
+<td width="230"><img src="assets/bouquet.jpg" width="230" alt="Flowers for you: a bouquet of pink and violet lilies drawn from points of light on a dark card"></td>
+<td>
 
-**Flowers for you**<br>
-Lilies, tulips or peonies made of light. Drag them around; they don't mind.
+**Flowers for you** · Lilies, tulips or peonies made of light. Drag them around; they don't mind.<br>
+<sub>WEBGL · JAVASCRIPT</sub> &nbsp; [Pick a bouquet](https://flowers-for-you-lilies.vercel.app/) · [Source](https://github.com/harisankar-work/bouquet)
 
-<sub>WEBGL · JAVASCRIPT</sub><br>[Pick a bouquet](https://flowers-for-you-lilies.vercel.app/) · [Source](https://github.com/harisankar-work/bouquet)
 </td>
-<td width="50%" valign="top">
-<a href="https://github.com/harisankar-work/mixtape-fm-python"><img src="assets/mixtape.jpg" width="100%" alt="mixtape.fm: 'Some things are better said in songs', with a form for the mixtape title and note beside a compact-disc preview"></a>
+</tr>
+<tr>
+<td width="230"><img src="assets/mixtape.jpg" width="230" alt="mixtape.fm: 'Some things are better said in songs', with a form for the mixtape title and note beside a compact-disc preview"></td>
+<td>
 
-**mixtape.fm**<br>
-Songs plus the note you can't quite say out loud, sent as one link.
+**mixtape.fm** · Songs plus the note you can't quite say out loud, sent as one link.<br>
+<sub>PYTHON · STREAMLIT</sub> &nbsp; [Source](https://github.com/harisankar-work/mixtape-fm-python)
 
-<sub>PYTHON · STREAMLIT</sub><br>[Source](https://github.com/harisankar-work/mixtape-fm-python)
 </td>
 </tr>
 </table>

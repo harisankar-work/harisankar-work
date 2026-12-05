@@ -90,16 +90,16 @@ QUESTIONS = [
 
 
 def questions(t):
-    h = 300
+    h = 272
     b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
-    cw, ch, ox, oy = 416, 128, 44, 34
+    cw, ch, ox, oy = 416, 114, 44, 28
     for k, (tag, l1, l2) in enumerate(QUESTIONS):
         x, y = ox + (k % 2) * cw, oy + (k // 2) * (ch + 10)
         b.append(f'<line x1="{x}" y1="{y}" x2="{x + cw - 20}" y2="{y}" stroke="{t["ink"]}" stroke-width="2"/>')
-        b.append(f'<text x="{x}" y="{y + 30}" font-family="{MONO}" font-size="15" letter-spacing="1.5" '
+        b.append(f'<text x="{x}" y="{y + 28}" font-family="{MONO}" font-size="15" letter-spacing="1.5" '
                  f'fill="{t["amber"]}">{k + 1:02d} / {tag}</text>')
         for j, line in enumerate((l1, l2)):
-            b.append(f'<text x="{x}" y="{y + 70 + j * 34}" font-family="{SANS}" font-size="28" '
+            b.append(f'<text x="{x}" y="{y + 64 + j * 33}" font-family="{SANS}" font-size="28" '
                      f'font-weight="700" letter-spacing="-0.5" fill="{t["ink"]}">{line}</text>')
     desc = "Four questions. " + " ".join(f"{tag.title()}: {a} {c}" for tag, a, c in QUESTIONS)
     return svg(h, "Currently overthinking", desc, "".join(b))
