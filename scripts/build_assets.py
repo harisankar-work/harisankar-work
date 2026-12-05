@@ -84,30 +84,6 @@ def header(t):
                "".join(b), style)
 
 
-QUESTIONS = [
-    ("PRODUCT", "Which complaint deserves", "the next sprint?"),
-    ("CONSUMER BEHAVIOUR", "When does “helpful”", "start to feel creepy?"),
-    ("APPLIED AI", "Does this need a server,", "or will a browser do?"),
-    ("ANALYTICS", "What would this number", "actually change?"),
-]
-
-
-def questions(t):
-    W, row = 760, 80
-    h = 24 + row * len(QUESTIONS) + 8
-    b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
-    for k, (tag, l1, l2) in enumerate(QUESTIONS):
-        y = 24 + k * row
-        if k:
-            b.append(f'<line x1="36" y1="{y}" x2="724" y2="{y}" stroke="{t["faint"]}" stroke-width="1.5"/>')
-        b.append(f'<text x="36" y="{y + 28}" font-family="{MONO}" font-size="17" letter-spacing="1.5" '
-                 f'fill="{t["amber"]}">{k + 1:02d} / {tag}</text>')
-        b.append(f'<text x="36" y="{y + 64}" font-family="{SANS}" font-size="30" font-weight="700" '
-                 f'letter-spacing="-0.5" fill="{t["ink"]}">{l1} {l2}</text>')
-    desc = "Four questions. " + " ".join(f"{tag.title()}: {a} {c}" for tag, a, c in QUESTIONS)
-    return svg(W, h, "Currently overthinking", desc, "".join(b))
-
-
 def footer(t):
     W, h = 760, 156
     b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
@@ -125,7 +101,7 @@ def footer(t):
 def main():
     OUT.mkdir(exist_ok=True)
     for mode, t in THEMES.items():
-        for name, fn in (("header", header), ("questions", questions), ("footer", footer)):
+        for name, fn in (("header", header), ("footer", footer)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(t), encoding="utf-8")
 
 

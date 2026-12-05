@@ -68,12 +68,14 @@ Made to send to people. No KPIs were harmed.
 </tr>
 </table>
 
-## 03 / Currently overthinking
+## 03 / Things I keep poking at
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/questions-dark.svg">
-  <img src="assets/questions-light.svg" width="100%" alt="Four questions. Product: which complaint deserves the next sprint? Consumer behaviour: when does 'helpful' start to feel creepy? Applied AI: does this need a server, or will a browser do? Analytics: what would this number actually change?">
-</picture>
+- Which problem is actually worth solving
+- When personalization becomes intrusive
+- Whether this needs AI, or just clearer thinking
+- How to make useful things without overcomplicating them
+
+*Mostly business problems. Occasionally side quests.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
