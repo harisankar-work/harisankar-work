@@ -3,51 +3,54 @@
   <img src="assets/header-light.svg" width="100%" alt="Harisankar S. Curiosity, shipped. Mostly tools for messy business questions. Occasionally, flowers.">
 </picture>
 
-I build small tools for questions businesses usually answer with a guess, then test them like the QA engineer I was for 2.5 years at TCS. Now: a PGDM in Big Data Analytics at GIM, Goa, and a search for product and analytics roles. **[LinkedIn](https://www.linkedin.com/in/harisankar-s1/)**
+Most of what I build starts with a mildly annoying question, like which customer complaint actually matters, or when an ad stops being helpful and starts being creepy. I spent two and a half years testing software at TCS before a PGDM in Big Data Analytics at GIM, Goa, so my serious projects come with tests and a list of what they can't do. **[LinkedIn](https://www.linkedin.com/in/harisankar-s1/)**
 
 ## 01 / Things that made it to production
 
 <table>
 <tr>
-<td width="50%">
-
+<td width="44%" valign="top">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/soochana-dark.jpg">
   <img src="assets/soochana-light.jpg" width="100%" alt="Soochana screenshot: discovered issues such as card payments failing at checkout, each linked to its supporting reviews">
 </picture>
-<sub>SOOCHANA · SYNTHETIC DEMO DATA</sub>
+<sub>Synthetic demo data</sub>
+</td>
+<td valign="top">
+
+### Soochana
+
+Give it a pile of reviews and support tickets, and it sorts them into recurring issues, ranks them with a formula you can actually read, and drafts Jira tickets for the top ones. Both AI models run in your browser, so the feedback never leaves your machine.
+
+On a small set of star-rated app reviews, reading the stars alongside the text took sentiment accuracy from 0.81 to 1.00. It's much weaker on unrated support tickets (0.60) and non-English text (0.38), and the [case study](https://github.com/harisankar-work/soochana/blob/main/docs/case-study.md) says so. All 148 tests pass.
+
+<sub>SOLO BUILD · NEXT.JS · TRANSFORMERS.JS</sub><br>
+[Live app](https://soochana.vercel.app/) · [Source](https://github.com/harisankar-work/soochana)
 
 </td>
-<td width="50%">
-
+</tr>
+<tr>
+<td width="44%" valign="top">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/kiwadoi-dark.jpg">
   <img src="assets/kiwadoi-light.jpg" width="100%" alt="Kiwadoi screenshot: a retargeting ad scores 8 out of 10 on matched privacy cues, with the matched browsing and cart-history cues listed">
 </picture>
-<sub>KIWADOI · EXAMPLE AD</sub>
+<sub>Built-in example ad</sub>
+</td>
+<td valign="top">
+
+### Kiwadoi
+
+When does ad personalization go from useful to uncomfortable? 148 survey respondents rated mock ads at five levels of targeting, and we built a pre-launch check that flags privacy and pressure cues and compares targeting options against budget and permissions.
+
+Stacking city, browsing and purchase data raised intrusion by 3.29 points on a 7-point scale, with no clear gain in relevance. Adding consumer context cut relevance prediction error by 26% on held-out people and ad families. These are within-study results from mock ads, not causal effects, and they don't support a fixed personal threshold for anyone.
+
+<sub>TEAM OF THREE · I DID DEVELOPMENT, MODELLING AND RELEASE INTEGRATION · PYTHON</sub><br>
+[Live app](https://kiwadoi.vercel.app/) · [Research](https://kiwadoi.vercel.app/research) · [Source](https://github.com/harisankar-work/personalised-threshold)
 
 </td>
 </tr>
 </table>
-
-### Soochana · *customer feedback in, ranked product issues out*
-
-- **Problem:** the same complaint arrives a hundred ways, and nobody reads them all.
-- **Fix:** groups feedback into issues, ranks them with a visible formula, exports Jira tickets.
-- **Different:** both AI models run in your browser. Nothing gets uploaded.
-- **Evidence:** star ratings lifted sentiment accuracy from 0.81 to 1.00; 148/148 tests pass; no WCAG A/AA violations. Weak on unrated tickets and non-English text.
-
-<sub>SOLO BUILD · NEXT.JS · TRANSFORMERS.JS</sub> &nbsp; [Live app](https://soochana.vercel.app/) · [Case study](https://github.com/harisankar-work/soochana/blob/main/docs/case-study.md) · [Source](https://github.com/harisankar-work/soochana)
-
-### Kiwadoi · *when does ad personalization get too personal?*
-
-- **Problem:** more targeting data can make an ad more relevant, or just creepier.
-- **Fix:** flags privacy and pressure cues in ad copy and compares five targeting levels against budget and permissions.
-- **Different:** built on our own survey of 148 people and 740 ad ratings.
-- **Evidence:** stacking city, browsing and purchase data raised intrusion by 3.29 points (1–7 scale) with no clear relevance gain. Consumer context cut relevance error by 26% on unseen people and ads.
-- **Limits:** within-study results from mock ads, not causal; no stable personal threshold was found.
-
-<sub>TEAM OF THREE · MY PART: DEVELOPMENT, MODELLING, RELEASE INTEGRATION · PYTHON</sub> &nbsp; [Live app](https://kiwadoi.vercel.app/) · [Research](https://kiwadoi.vercel.app/research) · [Source](https://github.com/harisankar-work/personalised-threshold)
 
 ## 02 / Side quests
 
@@ -68,18 +71,9 @@ Made to send to people. No KPIs were harmed.
 </tr>
 </table>
 
-## 03 / Things I keep poking at
-
-- Which problem is actually worth solving
-- When personalization becomes intrusive
-- Whether this needs AI, or just clearer thinking
-- How to make useful things without overcomplicating them
-
-*Mostly business problems. Occasionally side quests.*
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="No niche yet, just problems I couldn't leave alone.">
+  <img src="assets/footer-light.svg" width="100%" alt="More things in the making. Subject to curiosity and available RAM.">
 </picture>
 
-<!-- Assets: run scripts/build_assets.py. To add a project, copy a ### block above. -->
+<!-- Assets: run scripts/build_assets.py. To add a project, copy a <tr> block above. -->
