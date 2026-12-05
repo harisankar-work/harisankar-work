@@ -13,8 +13,10 @@ JPEGs captured from each app:
                                           and issues-dark.png in the soochana repo
   kiwadoi-light.jpg / kiwadoi-dark.jpg    local run of personalised-threshold main,
                                           "Creepy retargeting ad" example analysed
-  bouquet.jpg                             local run of the bouquet repo (lilies)
-  mixtape.jpg                             local run of mixtape-fm-python (Streamlit)
+  bouquet.jpg                             local run of the bouquet repo (lilies),
+                                          cropped to the card's title and flowers
+  mixtape.jpg                             local run of mixtape-fm-python (Streamlit),
+                                          cropped to the heading, form and CD preview
 """
 
 import math
