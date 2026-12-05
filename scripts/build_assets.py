@@ -87,15 +87,15 @@ def header(t):
 def footer(t):
     W, h = 760, 156
     b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
-    for k, line in enumerate(("No niche yet, just problems", "I couldn&#8217;t leave alone")):
-        dot = f'<tspan fill="{t["amber"]}">.</tspan>' if k else ""
-        b.append(f'<text x="380" y="{56 + k * 40}" text-anchor="middle" font-family="{SANS}" font-size="34" '
-                 f'font-weight="700" letter-spacing="-0.6" fill="{t["ink"]}">{line}{dot}</text>')
-    b.append(f'<text x="380" y="134" text-anchor="middle" font-family="{MONO}" font-size="15" '
-             f'letter-spacing="2" fill="{t["muted"]}">END OF ISSUE Nº 02 · NEXT ONE WHEN SOMETHING ESCALATES</text>')
-    return svg(W, h, "No niche yet, just problems I couldn't leave alone.",
-               "Closing line: No niche yet, just problems I couldn't leave alone. End of issue number two; "
-               "next one when something escalates.", "".join(b))
+    b.append(f'<text x="28" y="25" font-family="{MONO}" font-size="15" letter-spacing="1.3" fill="{t["muted"]}">END OF FILE</text>')
+    b.append(f'<text x="732" y="25" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="1.3" fill="{t["muted"]}">STATUS: ONGOING</text>')
+    b.append(f'<line x1="28" y1="36" x2="732" y2="36" stroke="{t["faint"]}"/>')
+    b.append(f'<text x="380" y="79" text-anchor="middle" font-family="{SANS}" font-size="34" font-weight="700" fill="{t["ink"]}">More things in the making<tspan fill="{t["amber"]}">.</tspan></text>')
+    b.append(f'<text x="380" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-style="italic" fill="{t["muted"]}">Subject to curiosity and available RAM.</text>')
+    for i in range(45):
+        b.append(f'<circle cx="{28 + i * 16}" cy="{136 + round(5 * math.sin(i * .35))}" r="{2.4 if i % 7 == 0 else 1.5}" fill="{t["amber"] if i % 7 == 0 else t["sage"]}"/>')
+    return svg(W, h, "More things in the making.",
+               "Subject to curiosity and available RAM.", "".join(b))
 
 
 def main():
