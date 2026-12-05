@@ -85,23 +85,17 @@ def header(t):
 
 
 def footer(t):
-    W, h = 760, 138
+    W, h = 760, 156
     b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
-    b.append(f'<line x1="40" y1="24" x2="720" y2="24" stroke="{t["faint"]}" stroke-width="1"/>')
-    b.append(f'<text x="40" y="74" font-family="{SANS}" font-size="36" font-weight="700" '
-             f'letter-spacing="-0.8" fill="{t["ink"]}">More things in the making<tspan fill="{t["amber"]}">.</tspan></text>')
-    b.append(f'<text x="40" y="112" font-family="{SERIF}" font-style="italic" font-size="28" '
-             f'fill="{t["muted"]}">Subject to curiosity and available RAM.</text>')
-    # three dots, the "loading" kind
-    for k in range(3):
-        b.append(f'<circle class="p" style="animation-delay:{k * 0.35:.2f}s" cx="{688 + k * 16}" cy="64" '
-                 f'r="5" fill="{t["amber"] if k == 2 else t["sage"]}"/>')
-    style = ("@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}"
-             ".p{animation:pulse 1.6s ease-in-out infinite}"
-             "@media (prefers-reduced-motion:reduce){.p{animation:none}}")
+    b.append(f'<text x="28" y="25" font-family="{MONO}" font-size="15" letter-spacing="1.3" fill="{t["muted"]}">END OF FILE</text>')
+    b.append(f'<text x="732" y="25" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="1.3" fill="{t["muted"]}">STATUS: ONGOING</text>')
+    b.append(f'<line x1="28" y1="36" x2="732" y2="36" stroke="{t["faint"]}"/>')
+    b.append(f'<text x="380" y="79" text-anchor="middle" font-family="{SANS}" font-size="34" font-weight="700" fill="{t["ink"]}">More things in the making<tspan fill="{t["amber"]}">.</tspan></text>')
+    b.append(f'<text x="380" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-style="italic" fill="{t["muted"]}">Subject to curiosity and available RAM.</text>')
+    for i in range(45):
+        b.append(f'<circle cx="{28 + i * 16}" cy="{136 + round(5 * math.sin(i * .35))}" r="{2.4 if i % 7 == 0 else 1.5}" fill="{t["amber"] if i % 7 == 0 else t["sage"]}"/>')
     return svg(W, h, "More things in the making.",
-               "Closing note: More things in the making. Subject to curiosity and available RAM.",
-               "".join(b), style)
+               "Subject to curiosity and available RAM.", "".join(b))
 
 
 def main():
