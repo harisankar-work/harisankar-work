@@ -7,12 +7,30 @@ I build small tools for questions businesses usually answer with a guess, then t
 
 ## 01 / Things that made it to production
 
-### Soochana · *customer feedback in, ranked product issues out*
+<table>
+<tr>
+<td width="50%">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/soochana-dark.jpg">
-  <img src="assets/soochana-light.jpg" width="100%" alt="Soochana screenshot: ranked product issues such as card payments failing at checkout, with review counts, trends and scores">
+  <img src="assets/soochana-light.jpg" width="100%" alt="Soochana screenshot: discovered issues such as card payments failing at checkout, each linked to its supporting reviews">
 </picture>
+<sub>SOOCHANA · ISSUES FROM 100 DEMO REVIEWS</sub>
+
+</td>
+<td width="50%">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/kiwadoi-dark.jpg">
+  <img src="assets/kiwadoi-light.jpg" width="100%" alt="Kiwadoi screenshot: a retargeting ad scores 8 out of 10 on matched privacy cues, with the matched browsing and cart-history cues listed">
+</picture>
+<sub>KIWADOI · AD SCREENING RESULT</sub>
+
+</td>
+</tr>
+</table>
+
+### Soochana · *customer feedback in, ranked product issues out*
 
 - **Problem:** the same complaint arrives a hundred ways, and nobody reads them all.
 - **Fix:** groups feedback into issues, ranks them with a visible formula, exports Jira tickets.
@@ -22,11 +40,6 @@ I build small tools for questions businesses usually answer with a guess, then t
 <sub>SOLO BUILD · NEXT.JS · TRANSFORMERS.JS</sub> &nbsp; [Live app](https://soochana.vercel.app/) · [Case study](https://github.com/harisankar-work/soochana/blob/main/docs/case-study.md) · [Source](https://github.com/harisankar-work/soochana)
 
 ### Kiwadoi · *when does ad personalization get too personal?*
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/kiwadoi-dark.jpg">
-  <img src="assets/kiwadoi-light.jpg" width="100%" alt="Kiwadoi screenshot: a retargeting ad scores 8 out of 10 on matched privacy cues, with the matched browsing and cart-history cues listed">
-</picture>
 
 - **Problem:** more targeting data can make an ad more relevant, or just creepier.
 - **Fix:** flags privacy and pressure cues in ad copy and compares five targeting levels against budget and permissions.
