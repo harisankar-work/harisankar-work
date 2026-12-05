@@ -15,7 +15,7 @@ I build small tools for questions businesses usually answer with a guess, then t
   <source media="(prefers-color-scheme: dark)" srcset="assets/soochana-dark.jpg">
   <img src="assets/soochana-light.jpg" width="100%" alt="Soochana screenshot: discovered issues such as card payments failing at checkout, each linked to its supporting reviews">
 </picture>
-<sub>SOOCHANA · ISSUES FROM 100 SYNTHETIC DEMO REVIEWS</sub>
+<sub>SOOCHANA · SYNTHETIC DEMO DATA</sub>
 
 </td>
 <td width="50%">
@@ -24,7 +24,7 @@ I build small tools for questions businesses usually answer with a guess, then t
   <source media="(prefers-color-scheme: dark)" srcset="assets/kiwadoi-dark.jpg">
   <img src="assets/kiwadoi-light.jpg" width="100%" alt="Kiwadoi screenshot: a retargeting ad scores 8 out of 10 on matched privacy cues, with the matched browsing and cart-history cues listed">
 </picture>
-<sub>KIWADOI · AD SCREENING RESULT</sub>
+<sub>KIWADOI · EXAMPLE AD</sub>
 
 </td>
 </tr>
