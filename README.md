@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Harisankar S. Curiosity, shipped. Tools for messy questions: what customers actually complain about, when ads get too personal, and, occasionally, flowers.">
+  <img src="assets/header-light.svg" width="100%" alt="Harisankar S. Curiosity, shipped. Mostly tools for messy business questions. Occasionally, flowers.">
 </picture>
 
 <br>
 
-Civil engineer by degree, software tester by trade (about two and a half years at TCS), now doing a PGDM in Big Data Analytics at Goa Institute of Management. The plot is unclear, but the habit is consistent: keep asking *why* until something has to be built, then check whether it actually works.
+I studied civil engineering, spent about two and a half years testing software at TCS, and I'm now doing a PGDM in Big Data Analytics at Goa Institute of Management. I'm not sure what the plot is either. I usually keep asking why until I end up building something, and then I test it properly, because QA does that to you.
 
 <br>
 
@@ -23,13 +23,11 @@ Civil engineer by degree, software tester by trade (about two and a half years a
 </a>
 
 ### Soochana
-**Making customer complaints useful.**
+**For when complaints pile up faster than anyone can read them.**
 
-Reviews and support tickets describe the same problem in a hundred different ways. Soochana groups them into issues, ranks them with a formula you can read, and exports tickets for Jira, Linear or Slack.
+Customers describe the same problem a hundred different ways across reviews and support tickets. Soochana groups them into issues, ranks the issues with a formula shown on the page, and exports tickets for Jira or Linear, or a summary for Slack.
 
-**The twist:** both AI models run in your browser. No upload, no account, no API bill.
-
-**Checked:** sentiment accuracy on star-rated reviews went from 0.81 to 1.00 once ratings were used; 148/148 tests pass with no WCAG A/AA violations. The [case study](https://github.com/harisankar-work/soochana/blob/main/docs/case-study.md) also lists where it falls short.
+Both AI models run in your browser, so the feedback is never uploaded and there's no API bill to pay. On star-rated app reviews, reading the rating alongside the text lifted sentiment accuracy from 0.81 to 1.00. All 148 tests pass, and axe found no WCAG A/AA violations. The [case study](https://github.com/harisankar-work/soochana/blob/main/docs/case-study.md) is upfront about where it still struggles, mainly unrated support tickets and non-English text.
 
 <sub>SOLO BUILD · NEXT.JS · TRANSFORMERS.JS · APPLIED AI</sub>
 
@@ -48,11 +46,9 @@ Reviews and support tickets describe the same problem in a hundred different way
 ### Kiwadoi
 **When does personalization get too personal?**
 
-148 respondents rated mock ads at five levels of targeting. Kiwadoi turns that into a pre-launch check for marketers: screen the ad for privacy and pressure cues, then pick the least invasive option that still fits the budget and permissions.
+148 respondents rated mock ads at five levels of targeting, from generic up to city, browsing and purchase history combined. Kiwadoi turns those ratings into a pre-launch check for marketers. It flags privacy and pressure cues in the ad copy, then suggests the least invasive targeting option that fits the budget and the data permissions you actually have.
 
-**The twist:** stacking city, browsing and purchase data raised intrusion by 3.29 points on a 7-point scale versus generic ads, with no clear gain in relevance.
-
-**Checked:** a model using consumer context cut relevance error by 26% (MAE 0.985 → 0.729) on people and ad families it never saw. Limits are on the [research page](https://kiwadoi.vercel.app/research).
+Combining all three data sources raised intrusion by 3.29 points on a 7-point scale compared with generic ads, and relevance didn't clearly improve. Adding consumer context to the model cut relevance error by 26% (MAE 0.985 to 0.729) on people and ad families it hadn't seen. The [research page](https://kiwadoi.vercel.app/research) spells out what the study can't claim.
 
 <sub>TEAM OF THREE · MY PART: DEVELOPMENT, MODELLING, RELEASE · PYTHON</sub>
 
@@ -66,7 +62,7 @@ Reviews and support tickets describe the same problem in a hundred different way
 
 ## 02 / Side quests
 
-Built for an audience of one. Kept public because the shaders were too much effort to hide.
+Smaller things, mostly made to send to someone. They're public because the WebGL took too long to hide.
 
 <table>
 <tr>
@@ -76,7 +72,7 @@ Built for an audience of one. Kept public because the shaders were too much effo
 <td valign="middle">
 
 **Flowers for you**<br>
-Digital flowers, because not everything needs a business case. Lilies, tulips or peonies drawn from thousands of points of light in WebGL. Five palettes, drag to spin, and it sits still if your device asks for reduced motion. Inspired by Kenzamn's lily study.
+A shareable flower card. You pick lilies, tulips or peonies, choose a palette and drag to spin a bouquet drawn from thousands of points of light. If your device asks for reduced motion, it stays still. The point-cloud idea came from Kenzamn's lily study.
 
 <sub>CREATIVE CODING · WEBGL</sub><br>
 [Pick a bouquet](https://flowers-for-you-lilies.vercel.app/) · [Source](https://github.com/harisankar-work/bouquet)
@@ -86,7 +82,7 @@ Digital flowers, because not everything needs a business case. Lilies, tulips or
 <tr>
 <td colspan="2">
 
-**mixtape.fm** — a digital mixtape with a note, YouTube tracks and a player skin (CD, iPod, scrapbook or webcore). No database: the whole tape lives in the share link. &nbsp;<sub>PYTHON · STREAMLIT</sub> &nbsp;[Source](https://github.com/harisankar-work/mixtape-fm-python)
+**mixtape.fm** lets you put YouTube tracks, a note and a player skin (CD, iPod, scrapbook or webcore) into a mixtape and send it as a link. There's no database; the whole tape is encoded in the URL. &nbsp;<sub>PYTHON · STREAMLIT</sub> &nbsp;[Source](https://github.com/harisankar-work/mixtape-fm-python)
 
 </td>
 </tr>
@@ -98,16 +94,16 @@ Digital flowers, because not everything needs a business case. Lilies, tulips or
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/interests-dark.svg">
-  <img src="assets/interests-light.svg" width="100%" alt="Six interests. Product thinking: which problem deserves the next sprint, and how we'd know. Applied AI: small models, run close to the data, limits written down. Analytics: numbers that change a decision; the rest is decoration. Consumer behaviour: why people click, and when they quietly stop trusting you. Technology: ex-tester, I like breaking things before users do. Creative experiments: built mostly to find out whether I could.">
+  <img src="assets/interests-light.svg" width="100%" alt="Six interests. Product thinking: which problem deserves the next sprint, and how we'd know. Applied AI: small models that run near the data, with their limits written down. Analytics: asking what a number would change before anyone charts it. Consumer behaviour: why people click, and when they quietly stop trusting you. Technology: two and a half years of testing taught me to break things first. Creative experiments: built mostly to find out whether I could.">
 </picture>
 
-Looking for product, product analytics and business analysis work, ideally where AI is a means rather than the headline.
+I'm looking for product, product analytics and business analysis roles, ideally on teams that use AI to get work done and don't lead with it.
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="No particular niche. Just good problems.">
+  <img src="assets/footer-light.svg" width="100%" alt="No niche yet, just problems I couldn't leave alone.">
 </picture>
 
 <p align="center">

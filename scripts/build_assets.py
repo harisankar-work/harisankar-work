@@ -37,17 +37,17 @@ def header(t):
     b = [f'<rect width="{w}" height="{h}" rx="20" fill="{t["bg"]}"/>']
     # Kicker and folio, editorial style
     b.append(f'<text x="64" y="76" font-family="{MONO}" font-size="15" letter-spacing="2.5" '
-             f'fill="{t["muted"]}">HARISANKAR S  /  PRODUCT · DATA · INTERNET THINGS</text>')
+             f'fill="{t["muted"]}">HARISANKAR S  /  THINGS I BUILT</text>')
     b.append(f'<text x="1136" y="76" text-anchor="end" font-family="{MONO}" font-size="15" '
-             f'letter-spacing="2.5" fill="{t["muted"]}">GOA — Nº 01</text>')
+             f'letter-spacing="2.5" fill="{t["muted"]}">GOA / Nº 01</text>')
     b.append(f'<line x1="64" y1="96" x2="1136" y2="96" stroke="{t["faint"]}" stroke-width="1"/>')
     # Headline
     b.append(f'<text x="60" y="188" font-family="{SANS}" font-size="78" font-weight="700" '
              f'letter-spacing="-2.5" fill="{t["ink"]}">Curiosity, shipped<tspan fill="{t["amber"]}">.</tspan></text>')
     b.append(f'<text x="64" y="236" font-family="{SERIF}" font-style="italic" font-size="23" '
-             f'fill="{t["muted"]}">Tools for messy questions: what customers actually complain about,</text>')
+             f'fill="{t["muted"]}">Mostly tools for messy business questions.</text>')
     b.append(f'<text x="64" y="268" font-family="{SERIF}" font-style="italic" font-size="23" '
-             f'fill="{t["muted"]}">when ads get too personal, and, occasionally, flowers.</text>')
+             f'fill="{t["muted"]}">Occasionally, flowers.</text>')
     # A signal: thin carrier wave with dots riding on it
     y0, amp = 360, 34
     pts = []
@@ -71,10 +71,9 @@ def header(t):
     style = ("@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}"
              ".p{animation:pulse 4.2s ease-in-out infinite}"
              "@media (prefers-reduced-motion:reduce){.p{animation:none}}")
-    return svg(w, h, "Harisankar S — Curiosity, shipped.",
-               "Editorial header. Headline: Curiosity, shipped. Subtitle: tools for messy questions — "
-               "what customers actually complain about, when ads get too personal, and, occasionally, "
-               "flowers. A row of dots rides a thin wave like a signal.", "".join(b), style)
+    return svg(w, h, "Harisankar S: Curiosity, shipped.",
+               "Editorial header. Headline: Curiosity, shipped. Subtitle: Mostly tools for messy business "
+               "questions. Occasionally, flowers. A row of dots rides a thin wave like a signal.", "".join(b), style)
 
 
 def kiwadoi(t):
@@ -121,10 +120,10 @@ def kiwadoi(t):
 
 INTERESTS = [
     ("Product thinking", "Which problem deserves the next", "sprint, and how we'd know."),
-    ("Applied AI", "Small models, run close to the", "data, limits written down."),
-    ("Analytics", "Numbers that change a decision.", "The rest is decoration."),
+    ("Applied AI", "Small models that run near the data,", "with their limits written down."),
+    ("Analytics", "Asking what a number would change", "before anyone charts it."),
     ("Consumer behaviour", "Why people click, and when they", "quietly stop trusting you."),
-    ("Technology", "Ex-tester. I like breaking", "things before users do."),
+    ("Technology", "Two and a half years of testing", "taught me to break things first."),
     ("Creative experiments", "Built mostly to find out", "whether I could."),
 ]
 
@@ -144,20 +143,20 @@ def interests(t):
         for j, line in enumerate((l1, l2)):
             b.append(f'<text x="{x + 40:.0f}" y="{y + 76 + j * 27}" font-family="{SERIF}" '
                      f'font-style="italic" font-size="19" fill="{t["muted"]}">{line}</text>')
-    desc = "Six interests: " + "; ".join(f"{n} — {a} {b2}" for n, a, b2 in INTERESTS)
+    desc = "Six interests: " + "; ".join(f"{n}: {a} {b2}" for n, a, b2 in INTERESTS)
     return svg(w, h, "Currently overthinking", desc, "".join(b))
 
 
 def footer(t):
     w, h = 1200, 200
     b = [f'<rect width="{w}" height="{h}" rx="20" fill="{t["bg"]}"/>']
-    b.append(f'<text x="600" y="98" text-anchor="middle" font-family="{SANS}" font-size="38" '
-             f'font-weight="700" letter-spacing="-1" fill="{t["ink"]}">No particular niche. '
-             f'Just good problems<tspan fill="{t["amber"]}">.</tspan></text>')
+    b.append(f'<text x="600" y="98" text-anchor="middle" font-family="{SANS}" font-size="34" '
+             f'font-weight="700" letter-spacing="-0.8" fill="{t["ink"]}">No niche yet, '
+             f'just problems I couldn&#8217;t leave alone<tspan fill="{t["amber"]}">.</tspan></text>')
     b.append(f'<text x="600" y="144" text-anchor="middle" font-family="{MONO}" font-size="15" '
              f'letter-spacing="2" fill="{t["muted"]}">END OF ISSUE Nº 01 · NEXT ISSUE WHEN SOMETHING ESCALATES</text>')
-    return svg(w, h, "No particular niche. Just good problems.",
-               "Closing line: No particular niche. Just good problems. End of issue number one; "
+    return svg(w, h, "No niche yet, just problems I couldn't leave alone.",
+               "Closing line: No niche yet, just problems I couldn't leave alone. End of issue number one; "
                "next issue when something escalates.", "".join(b))
 
 
