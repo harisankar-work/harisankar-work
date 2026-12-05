@@ -1,9 +1,20 @@
 """Build the profile's SVG assets in light and dark variants.
 
 Run from the repository root:  python3 scripts/build_assets.py
+
 Every SVG is self-contained (no external fonts, images or scripts) so GitHub
 can serve it through its image proxy. Edit the copy or palette here, not in
-the generated files.
+the generated files. Canvases are deliberately narrow (900 px) with large type
+so the text stays readable when GitHub shrinks them on a phone.
+
+Screenshots in assets/ are not generated here. They are 1200 x 750 (16:10)
+JPEGs captured from each app:
+  soochana-light.jpg / soochana-dark.jpg  docs/screenshots/prioritization-light.png
+                                          and issues-dark.png in the soochana repo
+  kiwadoi-light.jpg / kiwadoi-dark.jpg    local run of personalised-threshold main,
+                                          "Creepy retargeting ad" example analysed
+  bouquet.jpg                             local run of the bouquet repo (lilies)
+  mixtape.jpg                             local run of mixtape-fm-python (Streamlit)
 """
 
 import math
@@ -12,158 +23,105 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 THEMES = {
-    "light": dict(bg="#f4f1ea", panel="#ebe6da", ink="#1d1f1e", muted="#5f6661",
-                  faint="#c9c3b5", sage="#5e7b6c", sage2="#9fb3a6", amber="#b97a32"),
-    "dark": dict(bg="#1b1d1d", panel="#232626", ink="#ecebe6", muted="#a3aaa5",
-                 faint="#3a3f3d", sage="#8fa89a", sage2="#5d7066", amber="#e0ad6b"),
+    "light": dict(bg="#f4f1ea", ink="#1d1f1e", muted="#5f6661", faint="#c9c3b5",
+                  sage="#5e7b6c", amber="#b97a32"),
+    "dark": dict(bg="#1b1d1d", ink="#ecebe6", muted="#a3aaa5", faint="#3a3f3d",
+                 sage="#8fa89a", amber="#e0ad6b"),
 }
 
 SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 SERIF = "Georgia, 'Times New Roman', serif"
 MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+W = 900
 
 
-def svg(w, h, title, desc, body, style=""):
+def svg(h, title, desc, body, style=""):
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" '
+        f'viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">'
         f'<title id="t">{title}</title><desc id="d">{desc}</desc>'
         f"<style>{style}</style>{body}</svg>\n"
     )
 
 
 def header(t):
-    w, h = 1200, 440
-    b = [f'<rect width="{w}" height="{h}" rx="20" fill="{t["bg"]}"/>']
-    # Kicker and folio, editorial style
-    b.append(f'<text x="64" y="76" font-family="{MONO}" font-size="15" letter-spacing="2.5" '
-             f'fill="{t["muted"]}">HARISANKAR S  /  THINGS I BUILT</text>')
-    b.append(f'<text x="1136" y="76" text-anchor="end" font-family="{MONO}" font-size="15" '
-             f'letter-spacing="2.5" fill="{t["muted"]}">GOA / Nº 01</text>')
-    b.append(f'<line x1="64" y1="96" x2="1136" y2="96" stroke="{t["faint"]}" stroke-width="1"/>')
-    # Headline
-    b.append(f'<text x="60" y="188" font-family="{SANS}" font-size="78" font-weight="700" '
-             f'letter-spacing="-2.5" fill="{t["ink"]}">Curiosity, shipped<tspan fill="{t["amber"]}">.</tspan></text>')
-    b.append(f'<text x="64" y="236" font-family="{SERIF}" font-style="italic" font-size="23" '
-             f'fill="{t["muted"]}">Mostly tools for messy business questions.</text>')
-    b.append(f'<text x="64" y="268" font-family="{SERIF}" font-style="italic" font-size="23" '
-             f'fill="{t["muted"]}">Occasionally, flowers.</text>')
-    # A signal: thin carrier wave with dots riding on it
-    y0, amp = 360, 34
-    pts = []
-    for i in range(0, 1073, 6):
-        x = 64 + i
-        pts.append(f"{x},{y0 + amp * math.sin(i / 1072 * 4 * math.pi):.1f}")
-    b.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{t["faint"]}" stroke-width="1.5"/>')
-    n = 38
+    h = 262
+    b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
+    b.append(f'<text x="44" y="46" font-family="{MONO}" font-size="16" letter-spacing="2" '
+             f'fill="{t["muted"]}">HARISANKAR S / THINGS I BUILT</text>')
+    b.append(f'<text x="856" y="46" text-anchor="end" font-family="{MONO}" font-size="16" '
+             f'letter-spacing="2" fill="{t["muted"]}">GOA / Nº 02</text>')
+    b.append(f'<line x1="44" y1="62" x2="856" y2="62" stroke="{t["faint"]}" stroke-width="1"/>')
+    b.append(f'<text x="40" y="150" font-family="{SANS}" font-size="88" font-weight="700" '
+             f'letter-spacing="-3" fill="{t["ink"]}">Curiosity, shipped<tspan fill="{t["amber"]}">.</tspan></text>')
+    b.append(f'<text x="44" y="194" font-family="{SERIF}" font-style="italic" font-size="27" '
+             f'fill="{t["muted"]}">Mostly tools for messy business questions. Occasionally, flowers.</text>')
+    # A signal: dots riding a thin carrier wave
+    y0, amp, x0, span = 232, 11, 44, 740
+    pts = " ".join(f"{x0 + i},{y0 + amp * math.sin(i / span * 4 * math.pi):.1f}" for i in range(0, span + 1, 5))
+    b.append(f'<polyline points="{pts}" fill="none" stroke="{t["faint"]}" stroke-width="1.5"/>')
+    n = 30
     for k in range(n):
-        x = 64 + k * (1072 / (n - 1))
-        ph = (x - 64) / 1072 * 4 * math.pi
+        x = x0 + k * span / (n - 1)
+        ph = (x - x0) / span * 4 * math.pi
         y = y0 - amp * math.sin(ph + 0.9)
-        r = 2.2 + 5.2 * (0.5 + 0.5 * math.cos(ph * 1.5)) ** 2
-        col = t["amber"] if k % 9 == 4 else t["sage"]
-        b.append(f'<circle class="p" style="animation-delay:{k * 0.11:.2f}s" cx="{x:.1f}" '
+        r = 1.8 + 3.6 * (0.5 + 0.5 * math.cos(ph * 1.5)) ** 2
+        col = t["amber"] if k % 7 == 3 else t["sage"]
+        b.append(f'<circle class="p" style="animation-delay:{k * 0.13:.2f}s" cx="{x:.1f}" '
                  f'cy="{y:.1f}" r="{r:.1f}" fill="{col}"/>')
     # Easter egg: Morse for "HI" (.... ..), the only greeting on the page
-    ex, ey = 1062, 424
-    for j, gap in enumerate([0, 9, 18, 27, 45, 54]):
-        b.append(f'<circle cx="{ex + gap}" cy="{ey}" r="2.2" fill="{t["amber"]}"/>')
+    for gap in (0, 9, 18, 27, 45, 54):
+        b.append(f'<circle cx="{802 + gap}" cy="{y0}" r="2.4" fill="{t["amber"]}"/>')
     style = ("@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}"
              ".p{animation:pulse 4.2s ease-in-out infinite}"
              "@media (prefers-reduced-motion:reduce){.p{animation:none}}")
-    return svg(w, h, "Harisankar S: Curiosity, shipped.",
+    return svg(h, "Harisankar S: Curiosity, shipped.",
                "Editorial header. Headline: Curiosity, shipped. Subtitle: Mostly tools for messy business "
-               "questions. Occasionally, flowers. A row of dots rides a thin wave like a signal.", "".join(b), style)
+               "questions. Occasionally, flowers. A row of dots rides a thin wave like a signal.",
+               "".join(b), style)
 
 
-def kiwadoi(t):
-    """Thumbnail drawn from Kiwadoi's published survey means (1-7 scale, n=148)."""
-    w, h = 1200, 750
-    rel = [4.57, 4.68, 5.13, 4.79, 4.56]
-    intr = [2.18, 2.98, 3.94, 4.45, 5.47]
-    labels = ["Generic", "City", "Browsing", "Purchases", "All three"]
-    x0, x1, yb, yt = 130, 1000, 600, 170  # plot area; y maps 1..7
-
-    def X(i): return x0 + i * (x1 - x0) / 4
-    def Y(v): return yb - (v - 1) / 6 * (yb - yt)
-
-    b = [f'<rect width="{w}" height="{h}" fill="{t["panel"]}"/>']
-    b.append(f'<text x="80" y="92" font-family="{MONO}" font-size="20" letter-spacing="2.5" '
-             f'fill="{t["muted"]}">MEAN RATING, 1–7 · 148 PEOPLE · 740 RATINGS</text>')
-    for v in range(1, 8):
-        b.append(f'<line x1="{x0}" y1="{Y(v):.0f}" x2="{x1}" y2="{Y(v):.0f}" stroke="{t["faint"]}" stroke-width="1.5"/>')
-        b.append(f'<text x="{x0 - 26}" y="{Y(v) + 7:.0f}" text-anchor="end" font-family="{MONO}" '
-                 f'font-size="20" fill="{t["muted"]}">{v}</text>')
-    for i, lab in enumerate(labels):
-        b.append(f'<text x="{X(i):.0f}" y="{yb + 50}" text-anchor="middle" font-family="{SANS}" '
-                 f'font-size="23" fill="{t["muted"]}">{lab}</text>')
-        b.append(f'<text x="{X(i):.0f}" y="{yb + 82}" text-anchor="middle" font-family="{MONO}" '
-                 f'font-size="18" fill="{t["muted"]}">L{i}</text>')
-    for vals, col, name, dy in ((rel, t["sage"], "Relevance", -22), (intr, t["amber"], "Intrusion", 0)):
-        pts = " ".join(f"{X(i):.0f},{Y(v):.0f}" for i, v in enumerate(vals))
-        b.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="7" '
-                 f'stroke-linejoin="round" stroke-linecap="round"/>')
-        for i, v in enumerate(vals):
-            b.append(f'<circle cx="{X(i):.0f}" cy="{Y(v):.0f}" r="11" fill="{col}"/>')
-        b.append(f'<text x="{X(4) + 24:.0f}" y="{Y(vals[4]) + 8 + dy:.0f}" font-family="{SANS}" '
-                 f'font-size="24" font-weight="700" fill="{col}">{name}</text>')
-    xc, yc = X(3) + 0.27 * (X(4) - X(3)), Y(4.73)  # where the two lines cross
-    b.append(f'<line x1="{xc:.0f}" y1="{Y(6.1):.0f}" x2="{xc:.0f}" y2="{yc - 18:.0f}" stroke="{t["muted"]}" '
-             f'stroke-width="2" stroke-dasharray="3 6"/>')
-    b.append(f'<text x="{xc:.0f}" y="{Y(6.1) - 14:.0f}" text-anchor="middle" font-family="{SERIF}" '
-             f'font-style="italic" font-size="25" fill="{t["ink"]}">somewhere around here, it gets weird</text>')
-    return svg(w, h, "Kiwadoi survey results",
-               "Line chart of mean ratings across five ad personalization levels. Relevance stays near "
-               "4.6 to 5.1 while intrusion climbs from 2.2 for generic ads to 5.5 when city, browsing "
-               "and purchase data are combined.", "".join(b))
-
-
-INTERESTS = [
-    ("Product thinking", "Which problem deserves the next", "sprint, and how we'd know."),
-    ("Applied AI", "Small models that run near the data,", "with their limits written down."),
-    ("Analytics", "Asking what a number would change", "before anyone charts it."),
-    ("Consumer behaviour", "Why people click, and when they", "quietly stop trusting you."),
-    ("Technology", "Two and a half years of testing", "taught me to break things first."),
-    ("Creative experiments", "Built mostly to find out", "whether I could."),
+QUESTIONS = [
+    ("PRODUCT", "Which complaint deserves", "the next sprint?"),
+    ("CONSUMER BEHAVIOUR", "When does “helpful”", "start to feel creepy?"),
+    ("APPLIED AI", "Does this need a server,", "or will a browser do?"),
+    ("ANALYTICS", "What would this number", "actually change?"),
 ]
 
 
-def interests(t):
-    w, h = 1200, 372
-    b = [f'<rect width="{w}" height="{h}" rx="20" fill="{t["bg"]}"/>']
-    cw, ch, ox, oy = (1072 + 28) / 3, 160, 64, 42
-    for k, (name, l1, l2) in enumerate(INTERESTS):
-        c, r = k % 3, k // 3
-        x, y = ox + c * cw, oy + r * ch
-        b.append(f'<line x1="{x:.0f}" y1="{y}" x2="{x + cw - 28:.0f}" y2="{y}" stroke="{t["ink"]}" stroke-width="2"/>')
-        b.append(f'<text x="{x:.0f}" y="{y + 36}" font-family="{MONO}" font-size="15" '
-                 f'fill="{t["amber"]}">{k + 1:02d}</text>')
-        b.append(f'<text x="{x + 40:.0f}" y="{y + 37}" font-family="{SANS}" font-size="24" '
-                 f'font-weight="700" letter-spacing="-0.4" fill="{t["ink"]}">{name}</text>')
+def questions(t):
+    h = 300
+    b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
+    cw, ch, ox, oy = 416, 128, 44, 34
+    for k, (tag, l1, l2) in enumerate(QUESTIONS):
+        x, y = ox + (k % 2) * cw, oy + (k // 2) * (ch + 10)
+        b.append(f'<line x1="{x}" y1="{y}" x2="{x + cw - 20}" y2="{y}" stroke="{t["ink"]}" stroke-width="2"/>')
+        b.append(f'<text x="{x}" y="{y + 30}" font-family="{MONO}" font-size="15" letter-spacing="1.5" '
+                 f'fill="{t["amber"]}">{k + 1:02d} / {tag}</text>')
         for j, line in enumerate((l1, l2)):
-            b.append(f'<text x="{x + 40:.0f}" y="{y + 76 + j * 27}" font-family="{SERIF}" '
-                     f'font-style="italic" font-size="19" fill="{t["muted"]}">{line}</text>')
-    desc = "Six interests: " + "; ".join(f"{n}: {a} {b2}" for n, a, b2 in INTERESTS)
-    return svg(w, h, "Currently overthinking", desc, "".join(b))
+            b.append(f'<text x="{x}" y="{y + 70 + j * 34}" font-family="{SANS}" font-size="28" '
+                     f'font-weight="700" letter-spacing="-0.5" fill="{t["ink"]}">{line}</text>')
+    desc = "Four questions. " + " ".join(f"{tag.title()}: {a} {c}" for tag, a, c in QUESTIONS)
+    return svg(h, "Currently overthinking", desc, "".join(b))
 
 
 def footer(t):
-    w, h = 1200, 200
-    b = [f'<rect width="{w}" height="{h}" rx="20" fill="{t["bg"]}"/>']
-    b.append(f'<text x="600" y="98" text-anchor="middle" font-family="{SANS}" font-size="34" '
-             f'font-weight="700" letter-spacing="-0.8" fill="{t["ink"]}">No niche yet, '
-             f'just problems I couldn&#8217;t leave alone<tspan fill="{t["amber"]}">.</tspan></text>')
-    b.append(f'<text x="600" y="144" text-anchor="middle" font-family="{MONO}" font-size="15" '
-             f'letter-spacing="2" fill="{t["muted"]}">END OF ISSUE Nº 01 · NEXT ISSUE WHEN SOMETHING ESCALATES</text>')
-    return svg(w, h, "No niche yet, just problems I couldn't leave alone.",
-               "Closing line: No niche yet, just problems I couldn't leave alone. End of issue number one; "
-               "next issue when something escalates.", "".join(b))
+    h = 112
+    b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
+    b.append(f'<text x="450" y="58" text-anchor="middle" font-family="{SANS}" font-size="31" '
+             f'font-weight="700" letter-spacing="-0.6" fill="{t["ink"]}">No niche yet, just problems '
+             f'I couldn&#8217;t leave alone<tspan fill="{t["amber"]}">.</tspan></text>')
+    b.append(f'<text x="450" y="88" text-anchor="middle" font-family="{MONO}" font-size="15" '
+             f'letter-spacing="2" fill="{t["muted"]}">END OF ISSUE Nº 02 · NEXT ONE WHEN SOMETHING ESCALATES</text>')
+    return svg(h, "No niche yet, just problems I couldn't leave alone.",
+               "Closing line: No niche yet, just problems I couldn't leave alone. End of issue number two; "
+               "next one when something escalates.", "".join(b))
 
 
 def main():
     OUT.mkdir(exist_ok=True)
     for mode, t in THEMES.items():
-        for name, fn in (("header", header), ("kiwadoi", kiwadoi), ("interests", interests), ("footer", footer)):
+        for name, fn in (("header", header), ("questions", questions), ("footer", footer)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(t), encoding="utf-8")
 
 
