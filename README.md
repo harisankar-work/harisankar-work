@@ -15,7 +15,7 @@ I build small tools for questions businesses usually answer with a guess, then t
   <source media="(prefers-color-scheme: dark)" srcset="assets/soochana-dark.jpg">
   <img src="assets/soochana-light.jpg" width="100%" alt="Soochana screenshot: discovered issues such as card payments failing at checkout, each linked to its supporting reviews">
 </picture>
-<sub>SOOCHANA · ISSUES FROM 100 DEMO REVIEWS</sub>
+<sub>SOOCHANA · ISSUES FROM 100 SYNTHETIC DEMO REVIEWS</sub>
 
 </td>
 <td width="50%">
