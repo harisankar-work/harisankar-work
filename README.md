@@ -66,7 +66,7 @@ Made to send to people. No KPIs were harmed.
 <td width="50%" valign="top"><img src="assets/mixtape.jpg" width="100%" alt="mixtape.fm: 'Some things are better said in songs', with a form for the mixtape title and note beside a compact-disc preview">
 
 **mixtape.fm**<br>Songs plus the note you can't quite say out loud, sent as one link.<br>
-<sub>PYTHON · STREAMLIT</sub><br>[Source](https://github.com/harisankar-work/mixtape-fm-python)
+<sub>PYTHON · STREAMLIT</sub><br>[Make a mixtape](https://mixtape-fm.vercel.app/) · [Source](https://github.com/harisankar-work/mixtape-fm-python)
 </td>
 </tr>
 </table>
