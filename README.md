@@ -63,10 +63,10 @@ Made to send to people. No KPIs were harmed.
 **Flowers for you**<br>Lilies, tulips or peonies made of light. Drag them around; they don't mind.<br>
 <sub>WEBGL · JAVASCRIPT</sub><br>[Pick a bouquet](https://flowers-for-you-lilies.vercel.app/) · [Source](https://github.com/harisankar-work/bouquet)
 </td>
-<td width="50%" valign="top"><img src="assets/mixtape.jpg" width="100%" alt="mixtape.fm: 'Some things are better said in songs', with a form for the mixtape title and note beside a compact-disc preview">
+<td width="50%" valign="top"><img src="assets/mixtape.jpg" width="100%" alt="mixtape.fm studio: 'A love letter, told through music' above a record sleeve, with a track picker and a live CD-player preview">
 
-**mixtape.fm**<br>Songs plus the note you can't quite say out loud, sent as one link.<br>
-<sub>PYTHON · STREAMLIT</sub><br>[Make a mixtape](https://mixtape-fm.vercel.app/) · [Source](https://github.com/harisankar-work/mixtape-fm-python)
+**mixtape.fm**<br>YouTube songs, a dedication and a CD, cassette or iPod player, sent as one link.<br>
+<sub>NEXT.JS · TYPESCRIPT</sub><br>[Make a mixtape](https://mixtape-fm.vercel.app/) · [Source](https://github.com/harisankar-work/mixtape-fm-python)
 </td>
 </tr>
 </table>

@@ -16,8 +16,8 @@ JPEGs captured from each app:
                                           "Creepy retargeting ad" example analysed
   bouquet.jpg                             local run of the bouquet repo (lilies),
                                           cropped to the card's title and flowers
-  mixtape.jpg                             local run of mixtape-fm-python (Streamlit),
-                                          cropped to the heading, form and CD preview
+  mixtape.jpg                             docs/screenshots/studio.jpg in the mixtape-fm-python
+                                          repo (Next.js rebuild), top 1440 x 900 crop
 """
 
 import math
