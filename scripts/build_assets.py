@@ -14,6 +14,8 @@ JPEGs captured from each app:
                                           and issues-dark.png in the soochana repo
   kiwadoi-light.jpg / kiwadoi-dark.jpg    local run of personalised-threshold main,
                                           "Creepy retargeting ad" example analysed
+  optima-light.jpg / optima-dark.jpg      local production build of Optima main, product-mix
+                                          example solved, Visualize tab, theme set in settings
   bouquet.jpg                             local run of the bouquet repo (lilies),
                                           cropped to the card's title and flowers
   mixtape.jpg                             docs/screenshots/studio.jpg in the mixtape-fm-python

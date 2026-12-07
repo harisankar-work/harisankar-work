@@ -50,6 +50,27 @@ Stacking city, browsing and purchase data raised intrusion by 3.29 points on a 7
 
 </td>
 </tr>
+<tr>
+<td width="44%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/optima-dark.jpg">
+  <img src="assets/optima-light.jpg" width="100%" alt="Optima screenshot: the feasible region for a chairs-and-tables product-mix model, with machine and assembly constraints and the optimal point marked">
+</picture>
+<sub>Built-in product-mix example</sub>
+</td>
+<td valign="top">
+
+### Optima
+
+An operations research workspace that runs in your browser. Build a linear, integer, transportation or assignment model, solve it, then poke at the working: simplex steps, the feasible region, sensitivity and side-by-side scenarios. The teaching solvers are written from scratch, and HiGHS, a production solver compiled to WebAssembly, checks every answer independently.
+
+Four model families so far. Network, scheduling, queueing and the rest are still on the list, and the docs say which methods cover what.
+
+<sub>SOLO BUILD · REACT · TYPESCRIPT · HIGHS WASM</sub><br>
+[Live app](https://optima-drab.vercel.app/) · [Algorithm guide](https://github.com/harisankar-work/Optima/blob/main/docs/ALGORITHMS.md) · [Source](https://github.com/harisankar-work/Optima)
+
+</td>
+</tr>
 </table>
 
 ## 02 / Side quests
