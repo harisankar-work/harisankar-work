@@ -3,7 +3,7 @@
   <img src="assets/header-light.svg" width="100%" alt="Harisankar S. Curiosity, shipped. Mostly tools for messy business questions. Occasionally, flowers.">
 </picture>
 
-Most of what I build starts with a mildly annoying question, like which customer complaint actually matters, or when an ad stops being helpful and starts being creepy. I spent two and a half years testing software at TCS before a PGDM in Big Data Analytics at GIM, Goa, so my serious projects come with tests and a list of what they can't do. **[LinkedIn](https://www.linkedin.com/in/harisankar-s1/)**
+Most of what I build starts with a mildly annoying question, like which customer complaint actually matters, which loans go bad, or when an ad stops being helpful and starts being creepy. I spent two and a half years testing software at TCS before a PGDM in Big Data Analytics at GIM, Goa, so my serious projects come with tests and a list of what they can't do. **[LinkedIn](https://www.linkedin.com/in/harisankar-s1/)**
 
 ## 01 / Things that made it to production
 
@@ -62,9 +62,9 @@ Stacking city, browsing and purchase data raised intrusion by 3.29 points on a 7
 
 ### Optima
 
-An operations research workspace that runs in your browser. Build a linear, integer, transportation or assignment model, solve it, then poke at the working: simplex steps, the feasible region, sensitivity and side-by-side scenarios. The teaching solvers are written from scratch, and HiGHS, a production solver compiled to WebAssembly, checks every answer independently.
+An operations research workspace that runs in your browser. Build a model, solve it, then poke at the working: simplex steps, the feasible region, sensitivity and side-by-side scenarios. The teaching solvers are written from scratch. HiGHS, a production solver compiled to WebAssembly, cross-checks the optimization results, and the graph and scheduling methods get their own independent checks.
 
-Four model families so far. Network, scheduling, queueing and the rest are still on the list, and the docs say which methods cover what.
+It started with linear, integer, transportation and assignment models. Version 0.2 added project scheduling, networks and the travelling salesman. Queueing, games and decision analysis are still on the list, and the docs say what each method can and can't handle.
 
 <sub>SOLO BUILD · REACT · TYPESCRIPT · HIGHS WASM</sub><br>
 [Live app](https://optima-drab.vercel.app/) · [Algorithm guide](https://github.com/harisankar-work/Optima/blob/main/docs/ALGORITHMS.md) · [Source](https://github.com/harisankar-work/Optima)
@@ -73,18 +73,69 @@ Four model families so far. Network, scheduling, queueing and the rest are still
 </tr>
 </table>
 
-## 02 / Side quests
+## 02 / Clone it and see
+
+No live link for these two, but the setup steps are in each README.
+
+<table>
+<tr>
+<td width="44%" valign="top">
+<img src="assets/scorecard.jpg" width="100%" alt="Power BI dashboard page titled Where should we draw the line: at a 22% cut-off the scorecard avoids 20.4% of loss, against 11.3% when declining the same number at random">
+<sub>Power BI, decision page</sub>
+</td>
+<td valign="top">
+
+### Credit risk scorecard
+
+Which personal loans will default, how much will be lost, and where should a lender draw the line? It uses 477,610 LendingClub loans, with the latest 284,972 held back for testing.
+
+At a 22% default-risk cut-off it approves 89% of loans and cuts loss by 20%; declining the same number at random cuts 11%. It doesn't beat the lender's own rating, though. AUC is 0.663 against 0.664 for the grade and 0.673 for the finer sub-grade, and the [validation note](https://github.com/harisankar-work/credit-risk-scorecard/blob/main/docs/VALIDATION_NOTE.md) goes into where else it falls short.
+
+<sub>SOLO BUILD · SQL (DUCKDB) · PYTHON · XGBOOST · POWER BI</sub><br>
+[Cut-off memo](https://github.com/harisankar-work/credit-risk-scorecard/blob/main/docs/CUTOFF_MEMO.md) · [Source](https://github.com/harisankar-work/credit-risk-scorecard)
+
+</td>
+</tr>
+<tr>
+<td width="44%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sportiq-dark.svg">
+  <img src="assets/sportiq-light.svg" width="100%" alt="SportIQ test results: 90% of people found, a box on the person at 94% of checks, the same track number kept at 74% of checks">
+</picture>
+<sub>Small hand-marked test, three matches</sub>
+</td>
+<td valign="top">
+
+### SportIQ
+
+Upload football footage and get player tracks, kit groups, activity maps and a shot timeline, plus a report of how much of the clip could actually be measured. Mark the pitch and it estimates running speeds too. It all runs on a normal CPU.
+
+It finds people well and loses track of them in crowded penalty areas. It won't give you possession, passes or player ratings, because highlights can't support them. A separate page explores real matches through StatsBomb's open data.
+
+<sub>PYTHON · OPENCV · YOLOX · FASTAPI · NEXT.JS</sub><br>
+[How it was tested](https://github.com/harisankar-work/SportIQ/blob/main/docs/EVALUATION.md) · [Source](https://github.com/harisankar-work/SportIQ)
+
+</td>
+</tr>
+</table>
+
+## 03 / Side quests
 
 Made to send to people. No KPIs were harmed.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="assets/bouquet.jpg" width="100%" alt="Flowers for you: a bouquet of pink and violet lilies drawn from points of light on a dark card">
+<td width="33%" valign="top"><img src="assets/stampsie.jpg" width="100%" alt="Stampsie landing page: a red stamp puncher over a book of illustrated postage stamps">
+
+**Stampsie**<br>Turns photos into postage stamps, slambook pages and cartoon postcards you can write on. Photos stay on your device.<br>
+<sub>REACT · WEBGL2 · CANVAS</sub><br>[Punch a stamp](https://stampsie.vercel.app/) · [Source](https://github.com/harisankar-work/stampsie)
+</td>
+<td width="33%" valign="top"><img src="assets/bouquet.jpg" width="100%" alt="Flowers for you: a bouquet of pink and violet lilies drawn from points of light on a dark card">
 
 **Flowers for you**<br>Lilies, tulips or peonies made of light. Drag them around; they don't mind.<br>
 <sub>WEBGL · JAVASCRIPT</sub><br>[Pick a bouquet](https://flowers-for-you-lilies.vercel.app/) · [Source](https://github.com/harisankar-work/bouquet)
 </td>
-<td width="50%" valign="top"><img src="assets/mixtape.jpg" width="100%" alt="mixtape.fm studio: 'A love letter, told through music' above a record sleeve, with a track picker and a live CD-player preview">
+<td width="33%" valign="top"><img src="assets/mixtape.jpg" width="100%" alt="mixtape.fm studio: 'A love letter, told through music' above a record sleeve, with a track picker and a live CD-player preview">
 
 **mixtape.fm**<br>YouTube songs, a dedication and a CD, cassette or iPod player, sent as one link.<br>
 <sub>NEXT.JS · TYPESCRIPT</sub><br>[Make a mixtape](https://mixtape-fm.vercel.app/) · [Source](https://github.com/harisankar-work/mixtape-fm-python)

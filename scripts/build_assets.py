@@ -20,6 +20,10 @@ JPEGs captured from each app:
                                           cropped to the card's title and flowers
   mixtape.jpg                             docs/screenshots/studio.jpg in the mixtape-fm-python
                                           repo (Next.js rebuild), top 1440 x 900 crop
+  stampsie.jpg                            docs/landing-light.png in the stampsie repo
+  scorecard.jpg                           reports/figures/dashboard_3_decision.png in the
+                                          credit-risk-scorecard repo (1200 x 673)
+The SportIQ card is generated here; its numbers come from that repo's README.
 """
 
 import math
@@ -100,10 +104,31 @@ def footer(t):
                "Subject to curiosity and available RAM.", "".join(b))
 
 
+def sportiq(t):
+    W, h = 800, 500
+    rows = (("90%", "of people found"), ("94%", "of checks had a box on the person"),
+            ("74%", "of checks kept the same track number"))
+    b = [f'<rect width="{W}" height="{h}" rx="16" fill="{t["bg"]}"/>']
+    b.append(f'<text x="40" y="58" font-family="{MONO}" font-size="24" letter-spacing="2" '
+             f'fill="{t["muted"]}">SPORTIQ / HOW WELL IT WORKS</text>')
+    b.append(f'<line x1="40" y1="82" x2="760" y2="82" stroke="{t["faint"]}"/>')
+    for k, (num, label) in enumerate(rows):
+        y = 160 + k * 130
+        col = t["amber"] if k == 2 else t["sage"]
+        b.append(f'<text x="38" y="{y}" font-family="{SANS}" font-size="72" font-weight="700" '
+                 f'letter-spacing="-2" fill="{t["ink"]}">{num}</text>')
+        b.append(f'<text x="205" y="{y - 6}" font-family="{SERIF}" font-style="italic" '
+                 f'font-size="31" fill="{t["muted"]}">{label}</text>')
+        b.append(f'<rect x="40" y="{y + 22}" width="720" height="10" rx="5" fill="{t["faint"]}"/>')
+        b.append(f'<rect x="40" y="{y + 22}" width="{7.2 * int(num[:-1]):.0f}" height="10" rx="5" fill="{col}"/>')
+    return svg(W, h, "SportIQ test results", "90% of people found. A box on the person at 94% of checks. "
+               "The same track number kept at 74% of checks.", "".join(b))
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     for mode, t in THEMES.items():
-        for name, fn in (("header", header), ("footer", footer)):
+        for name, fn in (("header", header), ("footer", footer), ("sportiq", sportiq)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(t), encoding="utf-8")
 
 
