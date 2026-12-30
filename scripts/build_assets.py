@@ -21,6 +21,7 @@ JPEGs captured from each app:
   mixtape.jpg                             docs/screenshots/studio.jpg in the mixtape-fm-python
                                           repo (Next.js rebuild), top 1440 x 900 crop
   stampsie.jpg                            docs/landing-light.png in the stampsie repo
+  lumen.jpg                               docs/desktop.png in the lumen repo
   scorecard.jpg                           reports/figures/dashboard_3_decision.png in the
                                           credit-risk-scorecard repo (1200 x 673)
 The SportIQ card is generated here; its numbers come from that repo's README.

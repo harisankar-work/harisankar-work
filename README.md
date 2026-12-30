@@ -71,6 +71,24 @@ It started with linear, integer, transportation and assignment models. Version 0
 
 </td>
 </tr>
+<tr>
+<td width="44%" valign="top">
+<img src="assets/lumen.jpg" width="100%" alt="Lumen on a Windows 11 desktop: a menu bar along the top and a glass dock at the bottom, with the icon under the pointer enlarged">
+<sub>Sample data</sub>
+</td>
+<td valign="top">
+
+### Lumen
+
+A lighter desktop for Windows 11. It swaps the taskbar for a menu bar and a glass dock, then adds search, a task manager, a music player and Quick Look for files. All of it fits in one exe of about 1.8 MB, with nothing to install.
+
+It uses about 40 to 45 MB of memory when idle, and a small helper brings the Windows taskbar back if Lumen crashes. So far it's been tested on one laptop, with second screens only simulated. It isn't signed yet either, so Windows will warn you before it opens.
+
+<sub>SOLO BUILD · RUST · WINDOWS 11</sub><br>
+[Download](https://github.com/harisankar-work/lumen/releases/latest) · [45-second demo](https://github.com/harisankar-work/lumen/blob/main/docs/demo.webp) · [Source](https://github.com/harisankar-work/lumen)
+
+</td>
+</tr>
 </table>
 
 ## 02 / Clone it and see
@@ -127,7 +145,7 @@ Made to send to people. No KPIs were harmed.
 <tr>
 <td width="33%" valign="top"><img src="assets/stampsie.jpg" width="100%" alt="Stampsie landing page: a red stamp puncher over a book of illustrated postage stamps">
 
-**Stampsie**<br>Turns photos into postage stamps, slambook pages and cartoon postcards you can write on. Photos stay on your device.<br>
+**Stampsie**<br>Turns photos into postage stamps, slambook pages, paper-and-paint collages and cartoon postcards you can write on. Photos stay on your device.<br>
 <sub>REACT · WEBGL2 · CANVAS</sub><br>[Punch a stamp](https://stampsie.vercel.app/) · [Source](https://github.com/harisankar-work/stampsie)
 </td>
 <td width="33%" valign="top"><img src="assets/bouquet.jpg" width="100%" alt="Flowers for you: a bouquet of pink and violet lilies drawn from points of light on a dark card">
