@@ -13,8 +13,8 @@ Business analytics postgraduate at GIM, Goa, with two and a half years in softwa
 <summary><b>Product management</b></summary>
 <br>
 
-1. **[Soochana](#soochana)**: decides which customer problem to fix first. [Try it live](https://soochana.vercel.app/).
-2. **[Kiwadoi](#kiwadoi)**: survey research turned into a product. [Try it live](https://kiwadoi.vercel.app/).
+1. **[Soochana](#user-content-soochana)**: decides which customer problem to fix first. [Try it live](https://soochana.vercel.app/).
+2. **[Kiwadoi](#user-content-kiwadoi)**: survey research turned into a product. [Try it live](https://kiwadoi.vercel.app/).
 
 </details>
 
@@ -22,8 +22,8 @@ Business analytics postgraduate at GIM, Goa, with two and a half years in softwa
 <summary><b>Business analysis</b></summary>
 <br>
 
-1. **[Credit risk scorecard](#credit-risk-scorecard)**: SQL, Python and Power BI, ending in a recommendation.
-2. **[Soochana](#soochana)**: messy feedback turned into ranked issues and Jira tickets.
+1. **[Credit risk scorecard](#user-content-credit-risk-scorecard)**: SQL, Python and Power BI, ending in a recommendation.
+2. **[Soochana](#user-content-soochana)**: messy feedback turned into ranked issues and Jira tickets.
 
 </details>
 
@@ -32,8 +32,8 @@ Business analytics postgraduate at GIM, Goa, with two and a half years in softwa
 <br>
 
 1. **[Credit risk cut-off memo](https://github.com/harisankar-work/credit-risk-scorecard/blob/main/docs/CUTOFF_MEMO.md)**: the decision, the trade-off and the evidence.
-2. **[Kiwadoi](#kiwadoi)**: 148 people surveyed on when ads go too far.
-3. **[Optima](#optima)**: what happens to the best plan when things change.
+2. **[Kiwadoi](#user-content-kiwadoi)**: 148 people surveyed on when ads go too far.
+3. **[Optima](#user-content-optima)**: what happens to the best plan when things change.
 
 </details>
 
