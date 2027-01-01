@@ -143,7 +143,7 @@ CASES = {
     "kiwadoi": ("03", "Kiwadoi", ("When does a helpful", "ad become a", "creepy one?"), "148 people surveyed"),
     "optima": ("04", "Optima", ("What if a solver", "showed its", "working?"), "Cross-checked"),
     "sportiq": ("05", "SportIQ", ("How much can", "football footage", "really tell you?"), "Runs on a normal CPU"),
-    "lumen": ("06", "Lumen", ("Can Windows 11", "feel lighter?"), "One 1.8 MB exe"),
+    "lumen": ("06", "Lumen", ("Can Windows 11", "feel lighter?"), "One 2 MB exe"),
 }
 
 
