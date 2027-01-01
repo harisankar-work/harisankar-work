@@ -265,13 +265,13 @@ Three more cases, with more engineering in them.
 
 <br>
 
-<a href="https://github.com/harisankar-work/lumen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-lumen-dark.svg"><img src="assets/case-lumen-light.svg" width="100%" alt="Case 06, Lumen. Can Windows 11 feel lighter? Verdict: One 1.8 MB exe."></picture></a>
+<a href="https://github.com/harisankar-work/lumen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-lumen-dark.svg"><img src="assets/case-lumen-light.svg" width="100%" alt="Case 06, Lumen. Can Windows 11 feel lighter? Verdict: One 2 MB exe."></picture></a>
 
 ### Lumen
 
-**Lumen** swaps the taskbar for a menu bar and a glass dock, then adds search, a task manager and Quick Look, in one exe of about 1.8 MB.
+**Lumen** swaps the taskbar for a menu bar and a glass dock, then adds search, a task manager and Quick Look, in one exe of about 2 MB. It was accepted into Microsoft's [winget package repository](https://github.com/microsoft/winget-pkgs/pull/521857).
 
-<sub>SOLO BUILD · RUST · WINDOWS 11</sub><br>
+<sub>SOLO BUILD WITH CLAUDE CODE · RUST · WINDOWS 11</sub><br>
 [Download](https://github.com/harisankar-work/lumen/releases/latest) · [45-second demo](https://github.com/harisankar-work/lumen/blob/main/docs/demo.webp) · [Source](https://github.com/harisankar-work/lumen)
 
 <details>
