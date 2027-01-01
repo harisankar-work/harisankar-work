@@ -271,7 +271,7 @@ Three more cases, with more engineering in them.
 
 **Lumen** swaps the taskbar for a menu bar and a glass dock, then adds search, a task manager and Quick Look, in one exe of about 2 MB. It was accepted into Microsoft's [winget package repository](https://github.com/microsoft/winget-pkgs/pull/521857).
 
-<sub>SOLO BUILD WITH CLAUDE CODE · RUST · WINDOWS 11</sub><br>
+<sub>SOLO BUILD · RUST · WINDOWS 11</sub><br>
 [Download](https://github.com/harisankar-work/lumen/releases/latest) · [45-second demo](https://github.com/harisankar-work/lumen/blob/main/docs/demo.webp) · [Source](https://github.com/harisankar-work/lumen)
 
 <details>
